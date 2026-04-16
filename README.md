@@ -1,0 +1,5 @@
+# macbook_air_history_full_comparison
+
+Apple社が発表したMacBook Airシリーズの歴史と仕様比較をしたWebサイトです。
+
+2026年4月時点の情報をClaudeにまとめていただきました。

@@ -1,0 +1,271 @@
+
+<style>
+/* ── Light (default) ── */
+:root {
+  --color-bg-base: #ffffff;
+  --color-text-primary: #1a1a1a;
+  --color-text-secondary: #555;
+  --color-text-tertiary: #999;
+  --color-text-info: #0c5a9e;
+  --color-text-success: #1a6b3c;
+  --color-background-secondary: #f5f5f5;
+  --color-background-tertiary: #ececec;
+  --color-background-info: #deedfb;
+  --color-background-success: #d4f0e2;
+  --color-border-secondary: #d0d0d0;
+  --color-border-tertiary: #e5e5e5;
+  --badge-intel-bg: #E6F1FB; --badge-intel-text: #0C447C;
+  --badge-m1-bg: #EAF3DE;   --badge-m1-text: #27500A;
+  --badge-m2-bg: #EEEDFE;   --badge-m2-text: #3C3489;
+  --badge-m3-bg: #FAECE7;   --badge-m3-text: #712B13;
+  --badge-m4-bg: #E1F5EE;   --badge-m4-text: #085041;
+  --badge-m5-bg: #FAEEDA;   --badge-m5-text: #633806;
+  --toggle-icon: "🌙";
+}
+
+/* ── Dark values (shared between media query and manual) ── */
+.dark-vars {
+  --color-bg-base: #141414;
+  --color-text-primary: #e8e8e8;
+  --color-text-secondary: #aaa;
+  --color-text-tertiary: #666;
+  --color-text-info: #7ab8f5;
+  --color-text-success: #6fcf97;
+  --color-background-secondary: #1e1e1e;
+  --color-background-tertiary: #252525;
+  --color-background-info: #0d2a45;
+  --color-background-success: #0d2e1e;
+  --color-border-secondary: #3a3a3a;
+  --color-border-tertiary: #2e2e2e;
+  --badge-intel-bg: #0d2540; --badge-intel-text: #7ab8f5;
+  --badge-m1-bg: #1a2e0a;   --badge-m1-text: #8fcf5a;
+  --badge-m2-bg: #1e1a40;   --badge-m2-text: #a89cf7;
+  --badge-m3-bg: #2e1208;   --badge-m3-text: #f5916a;
+  --badge-m4-bg: #082e22;   --badge-m4-text: #4dd4a8;
+  --badge-m5-bg: #2e1e04;   --badge-m5-text: #f5c97a;
+  --toggle-icon: "☀️";
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-bg-base: #141414;
+    --color-text-primary: #e8e8e8;
+    --color-text-secondary: #aaa;
+    --color-text-tertiary: #666;
+    --color-text-info: #7ab8f5;
+    --color-text-success: #6fcf97;
+    --color-background-secondary: #1e1e1e;
+    --color-background-tertiary: #252525;
+    --color-background-info: #0d2a45;
+    --color-background-success: #0d2e1e;
+    --color-border-secondary: #3a3a3a;
+    --color-border-tertiary: #2e2e2e;
+    --badge-intel-bg: #0d2540; --badge-intel-text: #7ab8f5;
+    --badge-m1-bg: #1a2e0a;   --badge-m1-text: #8fcf5a;
+    --badge-m2-bg: #1e1a40;   --badge-m2-text: #a89cf7;
+    --badge-m3-bg: #2e1208;   --badge-m3-text: #f5916a;
+    --badge-m4-bg: #082e22;   --badge-m4-text: #4dd4a8;
+    --badge-m5-bg: #2e1e04;   --badge-m5-text: #f5c97a;
+    --toggle-icon: "☀️";
+  }
+}
+:root[data-theme="dark"] {
+  --color-bg-base: #141414;
+  --color-text-primary: #e8e8e8;
+  --color-text-secondary: #aaa;
+  --color-text-tertiary: #666;
+  --color-text-info: #7ab8f5;
+  --color-text-success: #6fcf97;
+  --color-background-secondary: #1e1e1e;
+  --color-background-tertiary: #252525;
+  --color-background-info: #0d2a45;
+  --color-background-success: #0d2e1e;
+  --color-border-secondary: #3a3a3a;
+  --color-border-tertiary: #2e2e2e;
+  --badge-intel-bg: #0d2540; --badge-intel-text: #7ab8f5;
+  --badge-m1-bg: #1a2e0a;   --badge-m1-text: #8fcf5a;
+  --badge-m2-bg: #1e1a40;   --badge-m2-text: #a89cf7;
+  --badge-m3-bg: #2e1208;   --badge-m3-text: #f5916a;
+  --badge-m4-bg: #082e22;   --badge-m4-text: #4dd4a8;
+  --badge-m5-bg: #2e1e04;   --badge-m5-text: #f5c97a;
+  --toggle-icon: "☀️";
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--color-bg-base); transition: background .2s; }
+.wrap { padding: 1rem 0 1rem 15px; }
+.filter-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1.25rem; }
+.chip { font-size: 12px; padding: 4px 12px; border-radius: 999px; border: 0.5px solid var(--color-border-secondary); background: transparent; color: var(--color-text-secondary); cursor: pointer; transition: all .15s; }
+.chip.active { background: var(--color-background-info); color: var(--color-text-info); border-color: transparent; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 700px; }
+th { font-size: 11px; font-weight: 500; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: .04em; padding: 6px 10px; border-bottom: 0.5px solid var(--color-border-tertiary); text-align: left; white-space: nowrap; background: var(--color-background-secondary); }
+td { padding: 9px 10px; border-bottom: 0.5px solid var(--color-border-tertiary); color: var(--color-text-primary); vertical-align: top; line-height: 1.4; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--color-background-secondary); }
+.gen-badge { display: inline-block; font-size: 10px; font-weight: 500; padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
+.gen-intel { background: var(--badge-intel-bg); color: var(--badge-intel-text); }
+.gen-m1    { background: var(--badge-m1-bg);    color: var(--badge-m1-text); }
+.gen-m2    { background: var(--badge-m2-bg);    color: var(--badge-m2-text); }
+.gen-m3    { background: var(--badge-m3-bg);    color: var(--badge-m3-text); }
+.gen-m4    { background: var(--badge-m4-bg);    color: var(--badge-m4-text); }
+.gen-m5    { background: var(--badge-m5-bg);    color: var(--badge-m5-text); }
+.era-header td { background: var(--color-background-tertiary); font-size: 11px; font-weight: 500; color: var(--color-text-tertiary); padding: 4px 10px; letter-spacing: .03em; }
+.current-badge { display: inline-block; font-size: 10px; font-weight: 500; padding: 1px 6px; border-radius: 4px; background: var(--color-background-success); color: var(--color-text-success); margin-left: 6px; vertical-align: middle; }
+.dim { color: var(--color-text-tertiary); }
+.page-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 1.5rem; padding-right: 15px; }
+.page-header-text { flex: 1; }
+.page-title { font-size: 20px; font-weight: 600; color: var(--color-text-primary); margin-bottom: 6px; }
+.page-desc { font-size: 13px; color: var(--color-text-secondary); line-height: 1.6; max-width: 720px; }
+.theme-toggle { flex-shrink: 0; font-size: 18px; background: none; border: 0.5px solid var(--color-border-secondary); border-radius: 8px; padding: 4px 8px; cursor: pointer; line-height: 1; transition: border-color .15s; margin-top: 2px; }
+.theme-toggle:hover { border-color: var(--color-text-tertiary); }
+.page-footer { margin-top: 1.5rem; padding-top: 1rem; border-top: 0.5px solid var(--color-border-tertiary); font-size: 12px; color: var(--color-text-tertiary); }
+.page-footer a { color: var(--color-text-secondary); text-decoration: underline; }
+</style>
+
+<div class="wrap">
+  <div class="page-header">
+    <div class="page-header-text">
+      <h1 class="page-title">MacBook Air 全世代スペック比較</h1>
+      <p class="page-desc">2008年の初代（Intel Core 2 Duo）から2026年の最新M5世代まで、歴代MacBook Air全モデルのチップ・画面・RAM・ストレージ・バッテリー・重量・価格を一覧で比較。世代ボタンで絞り込みができます。</p>
+    </div>
+    <button class="theme-toggle" id="theme-toggle" title="ライト／ダークモード切り替え">🌙</button>
+  </div>
+  <div class="filter-row" id="filters">
+    <button class="chip active" data-era="all">すべて</button>
+    <button class="chip" data-era="intel">Intel世代</button>
+    <button class="chip" data-era="m1">M1</button>
+    <button class="chip" data-era="m2">M2</button>
+    <button class="chip" data-era="m3">M3</button>
+    <button class="chip" data-era="m4">M4（2025）</button>
+    <button class="chip" data-era="m5">M5（2026）</button>
+  </div>
+  <div class="table-wrap">
+    <table id="main-table">
+      <thead>
+        <tr>
+          <th>モデル / 年</th>
+          <th>チップ</th>
+          <th>画面サイズ</th>
+          <th>RAM（標準）</th>
+          <th>ストレージ（標準）</th>
+          <th>バッテリー</th>
+          <th>重量</th>
+          <th>価格（税込・日本）</th>
+        </tr>
+      </thead>
+      <tbody id="table-body"></tbody>
+    </table>
+  </div>
+</div>
+
+<footer class="page-footer">
+  このページのコンテンツおよびコードは <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>（Anthropic）によって生成されました。
+</footer>
+
+<script>
+// ── Theme toggle ──
+(function() {
+  const root = document.documentElement;
+  const btn  = document.getElementById('theme-toggle');
+  const saved = localStorage.getItem('theme'); // 'light' | 'dark' | null
+
+  function applyTheme(theme) {
+    if (theme) {
+      root.setAttribute('data-theme', theme);
+      btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+    } else {
+      root.removeAttribute('data-theme');
+      const sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      btn.textContent = sysDark ? '☀️' : '🌙';
+    }
+  }
+
+  applyTheme(saved);
+
+  btn.addEventListener('click', () => {
+    const current = root.getAttribute('data-theme');
+    const sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    // 現在の実効テーマを判定
+    const isDark = current === 'dark' || (!current && sysDark);
+    const next = isDark ? 'light' : 'dark';
+    localStorage.setItem('theme', next);
+    applyTheme(next);
+  });
+
+  // システム設定が変わったとき（手動指定がない場合のみ追従）
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+    if (!localStorage.getItem('theme')) applyTheme(null);
+  });
+})();
+
+const data = [
+  { era:'intel', year:'2008', name:'MacBook Air（初代）', chip:'Core 2 Duo 1.6〜1.8GHz', screen:'13.3"', ram:'2GB', storage:'80GB HDD / 64GB SSD', battery:'約5時間', weight:'1.36kg', price:'約¥228,800〜', badge:'gen-intel', note:'世界最薄ノートとして衝撃デビュー' },
+  { era:'intel', year:'2010', name:'MacBook Air 11" / 13"', chip:'Core 2 Duo 1.4〜1.86GHz', screen:'11.6" / 13.3"', ram:'2〜4GB', storage:'64〜256GB SSD', battery:'5〜7時間', weight:'1.06 / 1.32kg', price:'約¥88,800〜', badge:'gen-intel', note:'11インチ初登場・全面SSD化' },
+  { era:'intel', year:'2011〜2012', name:'MacBook Air 11" / 13"', chip:'Core i5/i7 1.7〜2.0GHz', screen:'11.6" / 13.3"', ram:'4GB', storage:'128〜512GB SSD', battery:'5〜7時間', weight:'1.08 / 1.35kg', price:'約¥88,800〜', badge:'gen-intel', note:'Thunderbolt・USB 3.0追加' },
+  { era:'intel', year:'2013〜2015', name:'MacBook Air 11" / 13"', chip:'Core i5/i7 Haswell', screen:'11.6" / 13.3"', ram:'4〜8GB', storage:'128〜512GB SSD', battery:'9〜12時間', weight:'1.08 / 1.35kg', price:'約¥88,800〜', badge:'gen-intel', note:'バッテリー大幅改善・802.11ac対応' },
+  { era:'intel', year:'2018', name:'MacBook Air（Retina）', chip:'Core i5 1.6GHz', screen:'13.3" Retina', ram:'8GB', storage:'128GB〜', battery:'約12時間', weight:'1.25kg', price:'約¥134,800〜', badge:'gen-intel', note:'Retinaディスプレイ・Touch ID初搭載' },
+  { era:'intel', year:'2019〜2020', name:'MacBook Air 13"（Intel最終）', chip:'Core i3/i5/i7 Ice Lake', screen:'13.3" Retina', ram:'8〜16GB', storage:'256GB〜', battery:'約11時間', weight:'1.29kg', price:'約¥115,280〜', badge:'gen-intel', note:'Magic Keyboard採用・Intel最終世代' },
+  { era:'m1', year:'2020', name:'MacBook Air（M1）', chip:'Apple M1', screen:'13.3" Retina', ram:'8〜16GB', storage:'256GB〜', battery:'約18時間', weight:'1.29kg', price:'約¥115,280〜', badge:'gen-m1', note:'Appleシリコン初搭載・ファンレス・バッテリー大幅向上' },
+  { era:'m2', year:'2022', name:'MacBook Air 13"（M2）', chip:'Apple M2', screen:'13.6" Liquid Retina', ram:'8〜24GB', storage:'256GB〜', battery:'約18時間', weight:'1.24kg', price:'約¥164,800〜', badge:'gen-m2', note:'デザイン全面刷新・MagSafe復活・ノッチ搭載' },
+  { era:'m2', year:'2023', name:'MacBook Air 15"（M2）', chip:'Apple M2', screen:'15.3" Liquid Retina', ram:'8〜24GB', storage:'256GB〜', battery:'約18時間', weight:'1.51kg', price:'約¥198,800〜', badge:'gen-m2', note:'15インチAir初登場' },
+  { era:'m3', year:'2024（3月）', name:'MacBook Air 13"（M3）', chip:'Apple M3', screen:'13.6" Liquid Retina', ram:'8〜24GB', storage:'256GB〜', battery:'約18時間', weight:'1.24kg', price:'約¥164,800〜', badge:'gen-m3', note:'デュアルディスプレイ対応・Wi-Fi 6E' },
+  { era:'m3', year:'2024（3月）', name:'MacBook Air 15"（M3）', chip:'Apple M3', screen:'15.3" Liquid Retina', ram:'8〜24GB', storage:'256GB〜', battery:'約18時間', weight:'1.51kg', price:'約¥198,800〜', badge:'gen-m3', note:'デュアルディスプレイ対応・Wi-Fi 6E' },
+  { era:'m4', year:'2025（3月）', name:'MacBook Air 13"（M4）', chip:'Apple M4・10コアCPU', screen:'13.6" Liquid Retina', ram:'16〜32GB', storage:'256GB〜2TB', battery:'約18時間', weight:'1.24kg', price:'¥164,800〜', badge:'gen-m4', note:'RAM標準16GBに倍増・12MPセンターフレームカメラ・新色スカイブルー' },
+  { era:'m4', year:'2025（3月）', name:'MacBook Air 15"（M4）', chip:'Apple M4・10コアCPU', screen:'15.3" Liquid Retina', ram:'16〜32GB', storage:'256GB〜2TB', battery:'約18時間', weight:'1.51kg', price:'¥194,800〜', badge:'gen-m4', note:'RAM標準16GBに倍増・12MPセンターフレームカメラ・新色スカイブルー' },
+  { era:'m5', year:'2026（3月）', name:'MacBook Air 13"（M5）', chip:'Apple M5・10コアCPU', screen:'13.6" Liquid Retina', ram:'16〜32GB', storage:'512GB〜4TB', battery:'約18時間', weight:'1.23kg', price:'¥184,800〜', badge:'gen-m5', current:true, note:'標準ストレージ512GBに倍増・Wi-Fi 7 + Bluetooth 6（N1チップ）・AIタスクM4比最大4倍' },
+  { era:'m5', year:'2026（3月）', name:'MacBook Air 15"（M5）', chip:'Apple M5・10コアCPU', screen:'15.3" Liquid Retina', ram:'16〜32GB', storage:'512GB〜4TB', battery:'約18時間', weight:'1.51kg', price:'¥219,800〜', badge:'gen-m5', current:true, note:'標準ストレージ512GBに倍増・Wi-Fi 7 + Bluetooth 6（N1チップ）・AIタスクM4比最大4倍' },
+];
+
+const eraLabels = {
+  intel:'Intel世代 (2008–2020)',
+  m1:'Apple M1世代 (2020)',
+  m2:'Apple M2世代 (2022–2023)',
+  m3:'Apple M3世代 (2024)',
+  m4:'Apple M4世代 (2025)',
+  m5:'Apple M5世代 (2026) — 現行モデル',
+};
+
+function render(era) {
+  const tbody = document.getElementById('table-body');
+  tbody.innerHTML = '';
+  let lastEra = null;
+  data.forEach(row => {
+    if (era !== 'all' && row.era !== era) return;
+    if (row.era !== lastEra) {
+      const er = document.createElement('tr');
+      er.className = 'era-header';
+      er.innerHTML = `<td colspan="8">${eraLabels[row.era]}</td>`;
+      tbody.appendChild(er);
+      lastEra = row.era;
+    }
+    const currentBadge = row.current ? '<span class="current-badge">現行</span>' : '';
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><strong>${row.name}</strong>${currentBadge}<br><span class="dim">${row.year}</span></td>
+      <td><span class="gen-badge ${row.badge}">${row.chip}</span></td>
+      <td>${row.screen}</td>
+      <td>${row.ram}</td>
+      <td>${row.storage}</td>
+      <td>${row.battery}</td>
+      <td>${row.weight}</td>
+      <td>${row.price}</td>
+    `;
+    tbody.appendChild(tr);
+    if (row.note) {
+      const nt = document.createElement('tr');
+      nt.innerHTML = `<td colspan="8" style="padding-top:0;padding-bottom:10px;font-size:11px;color:var(--color-text-secondary);border-bottom:0.5px solid var(--color-border-tertiary);">💡 ${row.note}</td>`;
+      tbody.appendChild(nt);
+    }
+  });
+}
+
+document.getElementById('filters').addEventListener('click', e => {
+  const btn = e.target.closest('.chip');
+  if (!btn) return;
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  render(btn.dataset.era);
+});
+
+render('all');
+</script>
